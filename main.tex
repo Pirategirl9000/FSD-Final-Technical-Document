@@ -1,5 +1,5 @@
-\documentclass{article}[12pt]
-
+\documentclass{paper}[12pt]
+\usepackage[a4paper, total={6in, 8in}, margin=1in]{geometry}
 \usepackage{times}
 \usepackage{indentfirst}
 \usepackage{hyperref}
@@ -8,12 +8,14 @@
 \usepackage{float}
 \usepackage{framed}
 \usepackage{listings}
+\usepackage{setspace}
 
 \graphicspath{{assets/}}
 
 \author{Violet French}
 \title{Fullstack Development Final Technical Document}
 \date{\today}
+\doublespacing
 
 \begin{document}
     \maketitle
@@ -192,20 +194,44 @@ async function submit(e) {
 
     \section{Backend Develeopment and REST}
     \subsection{Node}
+    Node is the bedrock of everything we did for the backend. We used various packages like Express and Mongoose which relied on Node to function properly. Node is a runtime environment for JavaScript allowing JS to perform many more actions such as hosting web servers. Node also comes with Node Package Manager (npm) which allows us to install various packages just from the command line, extending the functionality of our program. Everything that can be done with Node packages can be done with plain Node but packages allow programmers to use other people's code to extend the functionality of their program.
 
     \subsection{Express and HTTP}
+    HyperText Transfer Protocol (HTTP) is how our backend and frontend communicate. HTTP is a standard for communicating over a network via requests and responses. HTTP contains five main message types: GET, POST, PUT, PATCH, and DELETE. Our server listens for these request methods and will respond appropriately to them. We set this up using an API called Express. Express simplifies Node web servers to make development of backend servers easier. Express was used extensively in building the backend of GearVault.
     
     \subsubsection{Routes and Middleware}
+    Express uses routes to determine how to respond to requests. In Express an object called a Router is assigned to a certain Uniform Resource Location (URL) and will respond to requests sent to that URL. Middleware functions are functions that execute before the final response function and are used to format requests and responses or authenticate users. Middleware is a step along the way to the final response the user requested. In GearVault we use two pieces of middleware: express.json() and express.cors(). express.json() parses JSON request bodies into JavaScript objects. express.cors() allows for cross origin requests for the passed URL, this was used to allow the frontend to talk to the backend on the same machine.
     
     \subsubsection{HTTP Methods and Response Code}
+    Methods in HTTP have no inherit meaning but there are standards about how they should be used. GET requests should be used to fetch information about something, in GearVault GET requests are used to get all the equipment from the database. POST requests are typically used to give something new to the server such as a product to add to the database. PUT and PATCH both update some entity on the server but do so differently. PATCH only partially changes the existing entity whereas PUT completely replaces the entity with a new one. Lastly DELETE is used to remove an entity like removing a product from a listing. 
+
+    When a response is sent following a request it can contain one of many response codes. There are several codes that indicate different statuses but they can be categorized by the hundreds. 100 level codes indicate information responses and are used to maintain the HTTP session. 200 level codes indicate a successful operation. 300 level codes indicate a redirection of the request. 400 level codes means there was an error on the client end such as a badly formatted request. 500 level codes means there was an error on the server side which could mean part of the server is down.
+
+    Express allows us to set up unique routes for each HTTP method by calling a corresponding method for the router (e.g. express.get() is a get request). These methods take in a mountpoint which is the path (relative to the router's mountpoint) to listen for requests and a callback function to execute when it recieves one.
     
     \subsubsection{Request Params and Bodies}
-    
-    \subsubsection{Cross Origin Resource Sharing}
+    Request parameters and bodies are how requests send additional information to the server. Often times the method alone does not give all the info necessary to fufill a request so an additional message can be passed via the request. Request paramaters are part of the URL itself and fall into two categories: query params and URL params. Query params are typically used for filtering and use a question mark to indicate it is one. URL parameters are passed as part of the url itself and have no question mark and look just like the path to a part of a site. 
+
+    \begin{framed}
+    \begin{figure}[H]
+    \caption{Query Params}
+    \begin{subfigure}{\textwidth}
+    \subcaption{Query Parameter}
+    \verb|localhost:3001/api/equipment?available=true|
+    \end{subfigure}
+    \begin{subfigure}{\textwidth}
+    \subcaption{URL Parameter}
+    \verb|localhost:3001/api/equipment/1|
+    \end{subfigure}    
+    \end{figure}
+    \end{framed}
+
+    Request bodies act like request parameters but they are typically much larger and used to communicate more extensive information. GET requests should not contain request bodies as GET requests only need to fetch information and aren't used to transmit large amounts of data. Request bodies can be formatted in any way but typically use either XML or JSON. In GearVault we used JSON request bodies in our POST requests to send the new equipment being created to the backend so it could add it to the database.
+
+    Information passed via requests should always be validated to prevent malicious or malformed requests from being used. In GearVault we checked to ensure the requests had all the data they needed and that some things, like price filtering, was formatted correctly. If something did not match our formatting rules or was missing we would send a HTTP status code indicating the error faced. For example, if they tried to delete a piece of equipment that did not exist they would recieve a 404 error which indicates that no such equipment exists. 
     
     \subsubsection{Thunderclient}
-    
-    \subsubsection{Error Handling and Validation}
+    Thunderclient is a tool used to send HTTP requests to certain URLs. Thunderclient is used most often during development to test the server before linking it to the frontend. This allows the backend to be tested prior to the frontend being completed.
 
     % Trace one GearVault operation such as creating or editing equipment from the React interface through express to the database and back
 
