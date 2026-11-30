@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{framed}
+\usepackage{listings}
 
 \graphicspath{{assets/}}
 
@@ -69,8 +70,6 @@
     Props are passed to components like parameters. These props are passed via the attributes of the component tag. Components can specify their props by using an object with the names of each prop it will recieve. Props allow us to customize the behavior or appearence of compnents without having to create whole new components.
     
     \subsubsection{State}
-    % Include part about updating arrays and objects without mutating state
-    % https://react.dev/learn/updating-arrays-in-state
     State variables allow React to perform dynamic rerendering. Instead of manually updating the DOM when a varaible changes, state changes could instead trigger the rerendering of any components that rely on them. In React states are created using the useState function which returns a variable storing the state and a setter function for that state variables. The state variable should be passed to any component via props, attributes, or children (the content inside an element) you want to reflect the latest state. When you wish to change state you should use the setter function provided instead of manually altering the state variable. Using the setter function will automatically rerender any component that was using that state variable so it reflects that change in state.
 
     There may be times where you would need to use an object or array as state. These states should not be mutated directly and should instead be reassigned each time. For arrays many of the functions return instead of mutating (i.e. filter or map) and these can be passed to the state setting function. Additionally you can pass a callback function to the state setter function which recieves the previous value as a parameter. This function should return the new value for the state variable and provides an easy way to change state.
@@ -84,9 +83,112 @@
     \subsubsection{Conditional Rendering}
     Conditional rendering is when you render elements based on whether some condition is met. This is best done in the JSX being returned by escaping back to JavaScript. You can escape back to JS using curly braces and if you return any JSX in those curly braces it gets rendered. This allows you to use short circuiting (\&\& or $\vert\vert$), if statements, ternary expressions, or any other conditional operator to render specific components. This allows the JSX returned by a component to be confined to the return statement without needing to spread it out in the component function.
 
-    %%%%%%%%%%%%%%%% TODO %%%%%%%%%%%%%%
-    % Show how data moves with example
-    % Include a small bit of code demonstrating state or component communication and explain it
+    \subsection{Technical Evidence}
+    One of the central parts of the GearVault app is the EquipmentForm. The EquipmentForm is a React component that handles the creation of new pieces of equipment by the user. The EquipmentForm component recieves three props from App.jsx
+
+    \begin{itemize}
+        \item editing - The piece of equipment currently selected for editing or none if they aren't editing
+        \item onSave - The function to execute when the form is saved
+        \item onCancel - The function to execute when the form submission is cancelled
+    \end{itemize}
+
+    The editing prop is a React state and the EquipmentForm uses an effect to track when it changes and populates the form with a piece of equipment's data if that piece of equipment is being edited.
+    
+\begin{framed}
+\begin{figure}[H]
+\caption{EquipmentForm.jsx Effect for editing Prop}
+\begin{lstlisting}
+    useEffect(() => {
+    setForm(
+        editing ? {
+            name: editing.name,
+            category: editing.category,
+            condition: editing.condition,
+            dailyRate: editing.dailyRate,
+            notes: editing.notes || ""
+        } : {...blank}  // else use blank form
+    )
+    setError("");
+    }, [editing]);
+\end{lstlisting}
+\end{figure}
+\end{framed}
+
+    Both onSave and onCancel are passed by App.jsx to tell EquipmentForm what to do when the user saves or cancels the form so EquipmentForm only needs to make sure that these are tied to events. For cancelling it uses an explicit button that does exactly what App.jsx programmed it to do which is to hide the EquipmentForm and remove any products selected for editing.
+
+\begin{framed}
+\begin{figure}[H]
+\caption{Cancelling the Form}
+\begin{subfigure}{\textwidth}
+\subcaption{App.jsx}
+\begin{lstlisting}
+{showForm && (
+    <EquipmentForm
+    editing={editing}
+    onSave={save}
+    onCancel={() => {
+        setEditing(null);
+        setShowForm(false);
+    }}
+    />
+)}
+\end{lstlisting}
+\end{subfigure}
+\begin{subfigure}{\textwidth}
+\subcaption{EquipmentForm.jsx}
+\begin{lstlisting}
+<button 
+    type="button"
+    onClick={onCancel} 
+    disabled={saving}>
+Cancel
+</button>
+\end{lstlisting}
+\end{subfigure}
+\end{figure}
+\end{framed}
+
+    Saving is also passed by App.jsx which performs the necessary requests to the backend to update the database with the new or updated piece of equipment. The save function is passed the item after it has been formatted by the EquipmentForm so that it can send it up to the backend to handle it from there. 
+
+\begin{framed}
+\begin{figure}[H]
+\caption{EquipmentForm Handling Saving of Form}
+\begin{lstlisting}
+async function submit(e) {
+    e.preventDefault();
+
+    //VALIDATE THE DATA
+
+    setSaving(true);
+    setError("");
+    try {
+      // SOME PORTIONS OMITTED
+      await onSave({
+        name: form.name.trim(),
+        category: form.category,
+        condition: form.condition,
+        dailyRate: rate,
+        notes: form.notes
+      });
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+// Later in the JSX
+<button 
+    className="primary" 
+    type="submit" 
+    disabled={saving}>
+{saving ? 
+    "Saving..." : 
+    editing ? 
+    "Save changes" :
+    "Add equipment"}
+</button>
+\end{lstlisting}
+\end{figure}
+\end{framed}
 
     \section{Backend Develeopment and REST}
     \subsection{Node}
