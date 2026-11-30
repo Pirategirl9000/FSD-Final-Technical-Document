@@ -3,6 +3,12 @@
 \usepackage{times}
 \usepackage{indentfirst}
 \usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[export]{adjustbox}
+
+\graphicspath{{assets/}}
 
 \author{Violet French}
 \title{Fullstack Development Final Technical Document}
@@ -34,8 +40,21 @@
     React requires a special compiler to convert it to HTML, CSS, and JS that the clients browser can read. Additionally a server is needed to send these webpages to the user upon request. Vite handles all this for us. Vite is a frontend build tool and development server for JavaScript and TypeScript. Vite will bundle together all our modules, compile our React code, and serve it up to us at a specific host and port. Vite allows us to view our webpage as we build it using Hot Module Replacement which will rerender parts of the webpage as they change. This accelerates development and allows us to test our page before it is deployed to the wider internet.
 
     \subsection{Technical Evidence}
+    In my GearVault application, user interaction can alter the interface in various ways. When the 'add equipment' button is clicked then a form will appear up top allowing the user to input information that will create a new product. This is done through a button that listens for a click event and when it detects a click will trigger a rerender that renders in the form for adding new equipment. There are also buttons on each piece of equipment allowing the user to edit the equipment via a form, delete the equipment, or reserve the equipment.
 
-    %%%%%%%% TODO %%%%%%%%%
+    \begin{figure}[H]
+        \begin{subfigure}{\textwidth}
+            \centering
+            \includegraphics[width=.9\linewidth, frame]{before-add-equipment.png}
+            \subcaption{Before Clicking Add Equipment}
+        \end{subfigure}
+
+        \begin{subfigure}{\textwidth}
+            \centering
+            \includegraphics[width=.9\linewidth, frame]{after-add-equipment.png}
+            \subcaption{After Clicking Add Equipment}
+        \end{subfigure}
+    \end{figure}
 
     \section{React Architecture and State Management}
     \subsection{Overview of React}
@@ -59,7 +78,7 @@
     In regular DOM we typically let the inputs of a form contain all the info about their values. In React it is convention to let React handle these inputs' state instead. Rather than having to grab the state of inputs in the form we instead assign their value to be a state variable and pass them an onChange callback function that updates this state when the input changes. This way, instead of fetching the value of the state from the element we just use the state variable. This provides looser coupling as we no longer need to keep track of the HTML elements meaning changing IDs or classes doesn't require refactoring how we grab the element.
     
     \subsubsection{Conditional Rendering}
-    Conditional rendering is when you render elements based on whether some condition is met. This is best done in the JSX being returned by escaping back to JavaScript. You can escape back to JS using curly braces and if you return any JSX in those curly braces it gets rendered. This allows you to use short circuiting (\&\& or ||), if statements, ternary expressions, or any other conditional operator to render specific components. This allows the JSX returned by a component to be confined to the return statement without needing to spread it out in the component function.
+    Conditional rendering is when you render elements based on whether some condition is met. This is best done in the JSX being returned by escaping back to JavaScript. You can escape back to JS using curly braces and if you return any JSX in those curly braces it gets rendered. This allows you to use short circuiting (\&\& or $\vert\vert$), if statements, ternary expressions, or any other conditional operator to render specific components. This allows the JSX returned by a component to be confined to the return statement without needing to spread it out in the component function.
 
     %%%%%%%%%%%%%%%% TODO %%%%%%%%%%%%%%
     % Show how data moves with example
