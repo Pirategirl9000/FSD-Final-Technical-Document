@@ -50,14 +50,17 @@
     % https://react.dev/learn/updating-arrays-in-state
     State variables allow React to perform dynamic rerendering. Instead of manually updating the DOM when a varaible changes, state changes could instead trigger the rerendering of any components that rely on them. In React states are created using the useState function which returns a variable storing the state and a setter function for that state variables. The state variable should be passed to any component via props, attributes, or children (the content inside an element) you want to reflect the latest state. When you wish to change state you should use the setter function provided instead of manually altering the state variable. Using the setter function will automatically rerender any component that was using that state variable so it reflects that change in state.
 
-    There may be times where you would need to use an object or array as state. These states should not be mutated directly and should instead be reassigned each time. For arrays many of the functions return instead of mutating (i.e. filter or map)
+    There may be times where you would need to use an object or array as state. These states should not be mutated directly and should instead be reassigned each time. For arrays many of the functions return instead of mutating (i.e. filter or map) and these can be passed to the state setting function. Additionally you can pass a callback function to the state setter function which recieves the previous value as a parameter. This function should return the new value for the state variable and provides an easy way to change state.
 
     \subsubsection{Effects}
+    useEffect is a React hook that is used to synchronize your component with an external system. This might be used to fetch items from a backend or perform some logic when something changes. The useEffect function takes in two parameters, the setup and dependencies. The setup is a function that will be executed when any of the dependencies change or when the component first mounts. There are three types of dependencies that do different things. There are no dependencies where you do not pass anything for dependencies, this will cause the setup function to run anytime the component commits (changes in any way). You can also pass an empty array for dependencies which will result in the effect running once when the component first mounts. Lastly you can pass an array of values and the effect will be called on first mount and when any of those values change.
     
-    \subsubsection{Control Forms}
+    \subsubsection{Controlled Forms}
+    In regular DOM we typically let the inputs of a form contain all the info about their values. In React it is convention to let React handle these inputs' state instead. Rather than having to grab the state of inputs in the form we instead assign their value to be a state variable and pass them an onChange callback function that updates this state when the input changes. This way, instead of fetching the value of the state from the element we just use the state variable. This provides looser coupling as we no longer need to keep track of the HTML elements meaning changing IDs or classes doesn't require refactoring how we grab the element.
     
     \subsubsection{Conditional Rendering}
-    
+    Conditional rendering is when you render elements based on whether some condition is met. This is best done in the JSX being returned by escaping back to JavaScript. You can escape back to JS using curly braces and if you return any JSX in those curly braces it gets rendered. This allows you to use short circuiting (\&\& or ||), if statements, ternary expressions, or any other conditional operator to render specific components. This allows the JSX returned by a component to be confined to the return statement without needing to spread it out in the component function.
+
     % Show how data moves with example
     % Include a small bit of code demonstrating state or component communication and explain it
 
