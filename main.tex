@@ -6,7 +6,7 @@
 \usepackage{subcaption}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage[export]{adjustbox}
+\usepackage{framed}
 
 \graphicspath{{assets/}}
 
@@ -42,19 +42,23 @@
     \subsection{Technical Evidence}
     In my GearVault application, user interaction can alter the interface in various ways. When the 'add equipment' button is clicked then a form will appear up top allowing the user to input information that will create a new product. This is done through a button that listens for a click event and when it detects a click will trigger a rerender that renders in the form for adding new equipment. There are also buttons on each piece of equipment allowing the user to edit the equipment via a form, delete the equipment, or reserve the equipment.
 
+
+    \begin{framed}
     \begin{figure}[H]
+        \caption{Add Equipment Interaction}
         \begin{subfigure}{\textwidth}
             \centering
-            \includegraphics[width=.9\linewidth, frame]{before-add-equipment.png}
+            \includegraphics[width=.9\linewidth]{before-add-equipment.png}
             \subcaption{Before Clicking Add Equipment}
         \end{subfigure}
 
         \begin{subfigure}{\textwidth}
             \centering
-            \includegraphics[width=.9\linewidth, frame]{after-add-equipment.png}
+            \includegraphics[width=.9\linewidth]{after-add-equipment.png}
             \subcaption{After Clicking Add Equipment}
         \end{subfigure}
     \end{figure}
+    \end{framed}
 
     \section{React Architecture and State Management}
     \subsection{Overview of React}
