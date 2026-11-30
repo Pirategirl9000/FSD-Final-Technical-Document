@@ -1,4 +1,4 @@
-\documentclass{paper}[12pt]
+\documentclass{paper}
 \usepackage[a4paper, total={6in, 8in}, margin=1in]{geometry}
 \usepackage{times}
 \usepackage{indentfirst}
@@ -10,6 +10,8 @@
 \usepackage{listings}
 \usepackage{setspace}
 \usepackage{titlesec}
+\usepackage{enumitem}
+
 
 \graphicspath{{assets/}}
 
@@ -22,12 +24,13 @@
 \author{Violet French}
 \title{Fullstack Development Final Technical Document}
 \date{\today}
-\doublespacing
+
 
 \begin{document}
     \maketitle
     \newpage
     \tableofcontents
+    \doublespacing
 
     \section{Executive Summary}
     \subsection{What is a Fullstack App}
@@ -95,7 +98,8 @@
     \subsection{Technical Evidence}
     One of the central parts of the GearVault app is the EquipmentForm. The EquipmentForm is a React component that handles the creation of new pieces of equipment by the user. The EquipmentForm component recieves three props from App.jsx
 
-    \begin{itemize}
+    \setlist{nolistsep}
+    \begin{itemize}[noitemsep]
         \item editing - The piece of equipment currently selected for editing or none if they aren't editing
         \item onSave - The function to execute when the form is saved
         \item onCancel - The function to execute when the form submission is cancelled
@@ -123,81 +127,7 @@
 \end{figure}
 \end{framed}
 
-    Both onSave and onCancel are passed by App.jsx to tell EquipmentForm what to do when the user saves or cancels the form so EquipmentForm only needs to make sure that these are tied to events. For cancelling it uses an explicit button that does exactly what App.jsx programmed it to do which is to hide the EquipmentForm and remove any products selected for editing.
-
-\begin{framed}
-\begin{figure}[H]
-\caption{Cancelling the Form}
-\begin{subfigure}{\textwidth}
-\subcaption{App.jsx}
-\begin{lstlisting}
-{showForm && (
-    <EquipmentForm
-    editing={editing}
-    onSave={save}
-    onCancel={() => {
-        setEditing(null);
-        setShowForm(false);
-    }}
-    />
-)}
-\end{lstlisting}
-\end{subfigure}
-\begin{subfigure}{\textwidth}
-\subcaption{EquipmentForm.jsx}
-\begin{lstlisting}
-<button 
-    type="button"
-    onClick={onCancel} 
-    disabled={saving}>
-Cancel
-</button>
-\end{lstlisting}
-\end{subfigure}
-\end{figure}
-\end{framed}
-
-    Saving is also passed by App.jsx which performs the necessary requests to the backend to update the database with the new or updated piece of equipment. The save function is passed the item after it has been formatted by the EquipmentForm so that it can send it up to the backend to handle it from there. 
-
-\begin{framed}
-\begin{figure}[H]
-\caption{EquipmentForm Handling Saving of Form}
-\begin{lstlisting}
-async function submit(e) {
-    e.preventDefault();
-
-    //VALIDATE THE DATA
-
-    setSaving(true);
-    setError("");
-    try {
-      // SOME PORTIONS OMITTED
-      await onSave({
-        name: form.name.trim(),
-        category: form.category,
-        condition: form.condition,
-        dailyRate: rate,
-        notes: form.notes
-      });
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-// Later in the JSX
-<button 
-    className="primary" 
-    type="submit" 
-    disabled={saving}>
-{saving ? 
-    "Saving..." : 
-    editing ? 
-    "Save changes" :
-    "Add equipment"}
-</button>
-\end{lstlisting}
-\end{figure}
-\end{framed}
+    Both onSave and onCancel are passed by App.jsx to tell EquipmentForm what to do when the user saves or cancels the form so EquipmentForm only needs to make sure that these are tied to events. For cancelling it uses an explicit button that does exactly what App.jsx programmed it to do which is to hide the EquipmentForm and remove any products selected for editing. The onSave function is executed when the form is submitted, sending a request to the backend containing the new info
 
     \section{Backend Develeopment and REST}
     \subsection{Node}
@@ -218,20 +148,6 @@ async function submit(e) {
     
     \subsubsection{Request Params and Bodies}
     Request parameters and bodies are how requests send additional information to the server. Often times the method alone does not give all the info necessary to fufill a request so an additional message can be passed via the request. Request paramaters are part of the URL itself and fall into two categories: query params and URL params. Query params are typically used for filtering and use a question mark to indicate it is one. URL parameters are passed as part of the url itself and have no question mark and look just like the path to a part of a site. 
-
-    \begin{framed}
-    \begin{figure}[H]
-    \caption{Query Params}
-    \begin{subfigure}{\textwidth}
-    \subcaption{Query Parameter}
-    \verb|localhost:3001/api/equipment?available=true|
-    \end{subfigure}
-    \begin{subfigure}{\textwidth}
-    \subcaption{URL Parameter}
-    \verb|localhost:3001/api/equipment/1|
-    \end{subfigure}    
-    \end{figure}
-    \end{framed}
 
     Request bodies act like request parameters but they are typically much larger and used to communicate more extensive information. GET requests should not contain request bodies as GET requests only need to fetch information and aren't used to transmit large amounts of data. Request bodies can be formatted in any way but typically use either XML or JSON. In GearVault we used JSON request bodies in our POST requests to send the new equipment being created to the backend so it could add it to the database.
 
