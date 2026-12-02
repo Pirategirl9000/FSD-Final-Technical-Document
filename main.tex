@@ -28,6 +28,13 @@
 
 \begin{document}
     \maketitle
+    \vspace{6.5in}
+    \begin{center}
+        View this document in whole at \\ \url{https://github.com/Pirategirl9000/FSD-Final-Technical-Document}
+    \end{center}
+    \begin{center}
+        View GearVault application at \\ \url{https://github.com/Pirategirl9000/GearVault}
+    \end{center}
     \newpage
     \tableofcontents
     \doublespacing{}
@@ -197,18 +204,126 @@
 
     \section{Database Integration and Persistence}
     \subsection{MongoDB}
+    For GearVault we used a noSQL database managment system called MongoDB. Mongo is a document oriented DBMS meaning it stores data in ways that mimick the JSON format. Mongo uses binary JSON making it easy to pick up Mongo with just a little bit of JSON experience.
     
     \subsection{Mongoose}
+    Mongoose is an API that can be installed through Node which allows us to communicate with Mongo in an easier way. Mongoose provides methods for querying the database, validating data, and mapping results to JS objects. We use Mongoose extensively in our backend to query and update the database.
     
     \subsection{Mongo Concepts}
     
     \subsubsection{Collections and Documents}
+    Mongo arranges data into documents and collections. A single database in Mongo may store several collections which store several documents. Documents are similar to records in SQL based databases. Documents store information about a single instance of some entity (e\@.g\@. a single teacher). Collections act like tables and store several documents that are all of the same entity (e\@.g\@. teachers). For GearVault we used two collections: reservations and equipment.
 
-    % Discuss _id
+    Each document in a collection is given a unique identifier which differentiates that document from every other. This is labeled \verb|_id| and is often used for operations that update or delete existing content in the collection to avoid effecting multiple documents. GearVault uses these ID's for updating and deleting equipment and reservations.
     
     \subsubsection{Schemas and Models}
+    Schemas are used in Mongoose to define what collection we want to access. Mongoose schemas define the structure of the data of documents and give Mongoose an idea of what the data should look like so it can encode and decode queries to and from the database. Schemas use a JSON format to define the different keys and their properties that the schema will take.
+
+    % Again the em-dashes aren't AI, they just look nice and fit pretty well here
+    % AI has made it hard to tell who's using AI to write and who's just a wiseacre (WORD OF THE DAY: https://en.wiktionary.org/wiki/wiseacre#Noun)
+    Models can be thought of as implementing classes for a schema. Models are a way to construct JS objects based on a schema providing Object Data Mapping (ODM) --- similar to Object Relational Mapping (ORM) in SQL langauges. When you use Mongoose to access the collection mapped to a model it will parse the result of that query into an instance of that model matching the schema provided.
+
+\begin{framed}
+\begin{figure}[H]
+\caption{Example of the reservation Schema for GearVault}
+\begin{lstlisting}
+const reservationSchema = new mongoose.Schema(
+  {
+    equipment: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Equipment",
+      required: true
+    },
+
+    customerName: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    status: {
+      type: String,
+      enum: ["Active", "Returned"],
+      default: "Active"
+    },
+
+    reservedAt: {
+      type: Date,
+      default: Date.now
+    },
+
+    returnedAt: {
+      type: Date,
+      default: null
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+\end{lstlisting}
+\end{figure}
+\end{framed}
+
+\begin{framed}
+\begin{figure}[H]
+\caption{Creating and Using Models}
+\begin{lstlisting}
+// Create the model
+const Reservation = mongoose.model(
+  "Reservation",
+  reservationSchema
+);
+
+
+// Create a new reservation document
+const created = await Reservation.create(
+    [{
+        equipment: equipmentId,
+        customerName: customerName.trim(),
+        status: "Active"
+    }], 
+    {session}    // Add this operation to the transaction
+);
+\end{lstlisting}
+\end{figure}
+\end{framed}
+
     
     \subsubsection{Transactions}
+    Transactions are used in database languages to ensure data consistency. Sometimes when updating items in a database we may need to make changes across several different items in seperate collections or tables. Transactions allow us to bundle all of these operations together so if one fails none of the changes are committed. An example of this in GearVault is the creation of reservations. When a reservation is created it will create a reservation as well as set the availability of the equipment being reserved to false to prevent anyone else from reserving it. This can cause problems if we set the availability of a product to false but fail to create a reservation for it. Transactions prevent this by doing either both of these or neither.
+
+\begin{framed}
+\begin{figure}[H]
+\caption{Example Transaction}
+\begin{lstlisting}
+await mongoose.connection.transaction(async session => {
+    const item = await Equipment.findOneAndUpdate(
+        {/*What to find*/},
+        {/*What to change*/},
+        {session}  // Add to transaction    
+    );
+
+    // If this failed throw an error
+    // This will cancel the whole transaction
+    if (!item)
+        throw new Error();
+
+const created = await Reservation.create(
+    [
+        {/*ITEM 1*/},
+        {/*ITEM 2*/},
+        {/*ITEM n*/}
+    ], 
+    {session}  // Add to transaction
+);
+// This will throw error if it failed to create reservation
+// Causing transaction to fail
+newReservation = created[0];
+});
+\end{lstlisting}
+\end{figure}
+\end{framed}
     
     \subsection{Local Storage vs Database Persistence}
     
