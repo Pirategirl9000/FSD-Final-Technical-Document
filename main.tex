@@ -332,11 +332,14 @@ newReservation = created[0];
 \end{framed}
     
     \subsection{Local Storage vs Database Persistence}
+    During the early stages of GearVault we utilized local storage to store persistent data. Local storage uses the browser to store site information that can be retrieved by the site. This means when the page is revisted later it can pull in that old data and reuse it. The issue with this is that this data is specific to the user as each user has their own local storage. Local storage could be useful for storing items in a cart but it isn't appropriate for storing products that other users can buy or rent. This is where databases come in.
+
+    Instead of storing the equipment to the users browser storage we hosted a database on a server that the frontend communicates with. The frontend does not communicate directly with the database however as this is insecure, instead we used a Node server to facilitate communication between the frontend and the database. Having a database means that data is user independent, in other words, all users see the same and operate on the same data.
     
     \subsection{Equipment and Reservations in GearVault}
+    The GearVault database stores two collections: equipment and reservations. Equipment stores info about each piece of equipment. When users edit or create new equipment it is validated by the backend server which checks to ensure the data is properly formatted. The backend checks to make sure the \verb|dailyRate| isn't a negative number and ensures all required fields are met.
 
-    % Explain how GearVault prevents equipment item from being reserved by two people at the same time including the role of backend availability checks
-    % The availability checks ensure that we only try to update things with valid equipment ids that are available
+    Reservations store info about reservations for equipment. Each reservation has info about the reservation as well as a foreign key that matches the \verb|_id| of the equipment being reserved. When a reservation is created or returned both the reservations collection and equipment collection are updated. To ensure integrity we use a transaction so if one operation fails neither are committed. Transactions also ensure We also ensure that when creating a reservation the equipment with that \verb|_id| is available so we prevent users from reserving equipment which is already reserved. To prevent multiple users from reserving at the same time we use a single connection to the database which means each request is handled one at a time. This is further aided by transactions to bundle multiple database operations into one. In essence transactions lock the connection session until they are completed to prevent accidental race conditions.
 
     \section{Fullstack Architecture Diagram}
     \begin{framed}
