@@ -156,8 +156,39 @@
     \subsubsection{Thunderclient}
     Thunderclient is a tool used to send HTTP requests to certain URLs. Thunderclient is used most often during development to test the server before linking it to the frontend. This allows the backend to be tested prior to the frontend being completed.
 
-    %%%%%%% TODO %%%%%%%%%
-    % Trace one GearVault operation such as creating or editing equipment from the React interface through express to the database and back
+    \subsection{Technical Evidence}
+    When a new piece of equipment is to be added it starts at the frontend on the website where the user clicks the add equipment button. From here they fill out a form with info abou the product before clicking submit. This prompts the frontend to send a POST request to the backend with the new equipment to be added. From there the backend uses Mongoose to add that equipment to the database if it is valid. The figures below show this process.
+
+\begin{framed}
+\begin{figure}[H]
+    \caption{Before Adding Item}
+    \begin{subfigure}{\textwidth}
+        \subcaption{Initial State of Database}
+        \includegraphics[width=.9\linewidth]{before-equipment-trace.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\textwidth}
+        \subcaption{The New Equipment Being Added}
+        \includegraphics[width=.9\linewidth]{during-equipment-trace.png}
+    \end{subfigure}
+\end{figure}
+\end{framed}
+
+
+\begin{framed}
+\begin{figure}[H]
+    \caption{After Adding Item}
+    \begin{subfigure}{\textwidth}
+        \subcaption{In the Site}
+        \includegraphics[width=.9\linewidth]{after-equipment-trace-insite.png}
+    \end{subfigure}
+
+    \begin{subfigure}{\textwidth}
+        \subcaption{In MongoDB Compass}
+        \includegraphics[width=.9\linewidth]{after-equipment-trace-mongo.png}
+    \end{subfigure}
+\end{figure}
+\end{framed}
 
     \section{Database Integration and Persistence}
     \subsection{MongoDB}
