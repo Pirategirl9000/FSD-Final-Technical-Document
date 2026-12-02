@@ -111,6 +111,7 @@
 
     The editing prop is a React state and the EquipmentForm uses an effect to track when it changes and populates the form with a piece of equipment's data if that piece of equipment is being edited.
     
+% This needs to be flush left because lstlisting environements inherit the indentation so screw me for trying to format my "code" nicely
 \begin{framed}
 \begin{figure}[H]
 \caption{EquipmentForm.jsx Effect for editing Prop}
@@ -163,36 +164,36 @@
     \subsection{Technical Evidence}
     When a new piece of equipment is to be added it starts at the frontend on the website where the user clicks the add equipment button. From here they fill out a form with info abou the product before clicking submit. This prompts the frontend to send a POST request to the backend with the new equipment to be added. From there the backend uses Mongoose to add that equipment to the database if it is valid. The figures below show this process.
 
-\begin{framed}
-\begin{figure}[H]
-    \caption{Before Adding Item}
-    \begin{subfigure}{\textwidth}
-        \subcaption{Initial State of Database}
-        \includegraphics[width=\textwidth]{before-equipment-trace.png}
-    \end{subfigure}
+    \begin{framed}
+    \begin{figure}[H]
+        \caption{Before Adding Item}
+        \begin{subfigure}{\textwidth}
+            \subcaption{Initial State of Database}
+            \includegraphics[width=\textwidth]{before-equipment-trace.png}
+        \end{subfigure}
 
-    \begin{subfigure}{\textwidth}
-        \subcaption{The New Equipment Being Added}
-        \includegraphics[width=\textwidth]{during-equipment-trace.png}
-    \end{subfigure}
-\end{figure}
-\end{framed}
+        \begin{subfigure}{\textwidth}
+            \subcaption{The New Equipment Being Added}
+            \includegraphics[width=\textwidth]{during-equipment-trace.png}
+        \end{subfigure}
+    \end{figure}
+    \end{framed}
 
 
-\begin{framed}
-\begin{figure}[H]
-    \caption{After Adding Item}
-    \begin{subfigure}{\textwidth}
-        \subcaption{In the Site}
-        \includegraphics[width=\textwidth]{after-equipment-trace-insite.png}
-    \end{subfigure}
+    \begin{framed}
+    \begin{figure}[H]
+        \caption{After Adding Item}
+        \begin{subfigure}{\textwidth}
+            \subcaption{In the Site}
+            \includegraphics[width=\textwidth]{after-equipment-trace-insite.png}
+        \end{subfigure}
 
-    \begin{subfigure}{\textwidth}
-        \subcaption{In MongoDB Compass}
-        \includegraphics[width=\textwidth]{after-equipment-trace-mongo.png}
-    \end{subfigure}
-\end{figure}
-\end{framed}
+        \begin{subfigure}{\textwidth}
+            \subcaption{In MongoDB Compass}
+            \includegraphics[width=\textwidth]{after-equipment-trace-mongo.png}
+        \end{subfigure}
+    \end{figure}
+    \end{framed}
 
     \section{Database Integration and Persistence}
     \subsection{MongoDB}
@@ -217,11 +218,11 @@
     % The availability checks ensure that we only try to update things with valid equipment ids that are available
 
     \section{Fullstack Architecture Diagram}
-\begin{framed}
-\begin{figure}[H]
-\includegraphics[width=\textwidth]{fullstack-architectural-diagram.png}
-\end{figure}
-\end{framed}
+    \begin{framed}
+    \begin{figure}[H]
+        \includegraphics[width=\textwidth]{fullstack-architectural-diagram.png}
+    \end{figure}
+    \end{framed}
 
     \section{Testing, Debugging, and Problem Solving}
     \subsection{Problem 1}
