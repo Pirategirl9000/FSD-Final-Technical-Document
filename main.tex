@@ -356,15 +356,7 @@ newReservation = created[0];
     Another difficult issue I faced was with starting the backend server after adding the replica set. Once I got the database server working once again, my personal machine was not able to spin up the backend server anymore. I spent a few hours researching and testing fixes with no success. The only scrap of information I had to go off was the fact that the error I was getting was a timeout error. I had read in some places it could be caused by using localhost instead of the 127.0.0.1 IP for connecting to the database but changing this didn't do anything. I read that this could be caused by too many connections being open, after checking there were only two active connections. Eventually after trying everything I thought could cause the error I saw one guy on a forum say to install a later or earlier version of node. After running through the long install, things started working again. I have no idea what the underlying cause of this was. I didn't run into any issues until after setting up the replica set so it was a very wierd issue. I think from now on I'll try to keep in mind that reinstallation might be a good path to try when a solution isn't found after a couple hours.
     
     \subsection{Problem 3}    
-    \subsubsection{Symptoms}
-    
-    \subsubsection{Investigation}
-
-    \subsubsection{Cause}
-
-    \subsubsection{Solution}
-
-    \subsubsection{Reflection}
+    One issue I faced back with the frontend team lab was with creating test cases using the state variables. I was trying to write a bunch of test cases so I could test the code as some of our interface components were delayed meaning testing was more difficult. I decided to write a testing function that would prod various operations of the program. The issue was that many of these operations relied on React state variables. I started running into an issue where none of my test cases would work. I noticed these issues occurred with the state variables. Upon testing I saw that the state variables weren't changing when I called the setter functions. Upon reading React's documentation I found a small line in there detailing how state changes are handled lazily and may not be reflected immediately unless a component requires it. This means while the state was updated by the time the user got the webpage it was not properly doing the checks before hand since state wasn't updated yet. The fix for this was a simple one, instead of using the state setters I just directly set the state variables which was adequate for testing purposes. This helped me get a better idea of how state works behind the scenes which I didn't notice on the first few read-throughs of the documentation.
 
     \section{Personal Reflection and Future Improvements}
     \subsection{Most Challenging Concept}
