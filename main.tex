@@ -353,16 +353,7 @@ newReservation = created[0];
     One of the most difficult problems I faced over the course of this semester was setting Mongo with replica sets. The issue presented itself with me being unable to start the MongoDB service after changing the config file with the replica set name. For a long time I couldn't figure out what the issue was since the error I was recieving was that the service was timing out on startup. This made it very hard to diagnose the issue. After reading through the documentation for configuring MongoDB I eventually found the tiny little line that mentions that using tabs in the YAML config file would cause an error. This was my first time ever working with YAML so I was unaware that tabs would cause issues reading the file. Running into this issue gave me the opportunity to learn more about the different formats for configuration files that I wouldn't have otherwise learned.
 
     \subsection{Problem 2}
-
-    \subsubsection{Symptoms}
-    
-    \subsubsection{Investigation}
-
-    \subsubsection{Cause}
-
-    \subsubsection{Solution}
-
-    \subsubsection{Reflection}
+    Another difficult issue I faced was with starting the backend server after adding the replica set. Once I got the database server working once again, my personal machine was not able to spin up the backend server anymore. I spent a few hours researching and testing fixes with no success. The only scrap of information I had to go off was the fact that the error I was getting was a timeout error. I had read in some places it could be caused by using localhost instead of the 127.0.0.1 IP for connecting to the database but changing this didn't do anything. I read that this could be caused by too many connections being open, after checking there were only two active connections. Eventually after trying everything I thought could cause the error I saw one guy on a forum say to install a later or earlier version of node. After running through the long install, things started working again. I have no idea what the underlying cause of this was. I didn't run into any issues until after setting up the replica set so it was a very wierd issue. I think from now on I'll try to keep in mind that reinstallation might be a good path to try when a solution isn't found after a couple hours.
     
     \subsection{Problem 3}    
     \subsubsection{Symptoms}
