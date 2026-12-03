@@ -11,6 +11,7 @@
 \usepackage{setspace}
 \usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage{xcolor}
 
 
 \graphicspath{{assets/}}
@@ -359,15 +360,22 @@ newReservation = created[0];
     One issue I faced back with the frontend team lab was with creating test cases using the state variables. I was trying to write a bunch of test cases so I could test the code as some of our interface components were delayed meaning testing was more difficult. I decided to write a testing function that would prod various operations of the program. The issue was that many of these operations relied on React state variables. I started running into an issue where none of my test cases would work. I noticed these issues occurred with the state variables. Upon testing I saw that the state variables weren't changing when I called the setter functions. Upon reading React's documentation I found a small line in there detailing how state changes are handled lazily and may not be reflected immediately unless a component requires it. This means while the state was updated by the time the user got the webpage it was not properly doing the checks before hand since state wasn't updated yet. The fix for this was a simple one, instead of using the state setters I just directly set the state variables which was adequate for testing purposes. This helped me get a better idea of how state works behind the scenes which I didn't notice on the first few read-throughs of the documentation.
 
     \section{Personal Reflection and Future Improvements}
+    \subsection{Change in Understanding}
+    My understanding on fullstack didn't change much over the course of this class as it's something I've worked with quite a bit in the past. While my understanding of fullstack as a whole remains the same, I have learned more about the specific technologies used for fullstack. I got a better understanding of how Vite works which is something I've only worked with a little bit in the past. I gained experience with noSQL databases which was a new experience since I've only ever worked with SQL databases like mySQL and PostgreSQL. I also learned more about responsive web design and semantic elements something I was never introduced to when I learned HTML and CSS back in High School.
+
     \subsection{Most Challenging Concept}
+    The most challenging concept for me was the CSS. I've always found CSS to be a difficult language to learn due to it's colossal size and the difficulty in learning it incrementally. With programming languages there is a gentle progression through the concepts that CSS doesn't have. As a result I struggled most with writing CSS and getting my page to look how I wanted it to. I do feel I improved in this aspect as the semester went on but still feel that I have a lot to learn.
     
     \subsection{Most Important Skill Developed}
+    I think one of the most important skills I developed over the course of this class was my abilities to read and write documentation. I think a person's ability to read and write good documentation is what will determine their trajectory as a programmer. Over the course of this class I spent a lot of time reading the documentation for different tools both for troubleshooting and to get a better idea of how they worked. I also spent a majority of my time on projects writing documentation. My external documentation for this class has been written in \LaTeX{} and I've improved a lot in my abilities to write it. \LaTeX{} makes writing documentation quicker and leaves it looking nicer than it would in a markdown file or Word doc.
 
     \subsection{Improvements to Gear Vault}
     % Explain the technical value of each proposed improvement
     \subsubsection{Improvement 1}
+    The first improvement I would want to make to GearVault is switching to a strictly typed langauge like Typescript. Due to the loose typing of Javascript documentation becomes a lot harder to write and maintain. My \verb|typedefs.js| file is used just to store a bunch of unique types used for documenting the code and trying to add any new features would be really difficult as much of the documentation relies on this file. While it looks very pretty to have these typedefs it results in very tight coupling of every file to the typedefs. Typescript would help with that since it's built with typing in mind. With Typescript these typdefs could become interfaces for types and I could override and extend types reducing the difficulty of refactoring which is not something fully supported by JSDoc typedefs. Typescript would also reduce TypeErrors since they would be type checked before the program runs. This would speed up development times as type checking wouldn't need to be as explicit as it is in loosely typed languages.
     
     \subsubsection{Improvement 2}
+    The second improvement I would probably make to GearVault is cleaning up the database interactions. While Mongoose makes it easier to communicate with the database it does also have some very messy code that creates a lot of noise. I might pull back the database interactions into a bunch of helper functions that clean things up a bit and make the routes easier to read. As it stands, reading the code for the routes becomes difficult due to the fact that the functions for Mongoose models take in several objects which leads to long messy function calls with deep nesting. I would also move away from using \verb|options.new: true| for the different queries as this is {\color{blue}\href{https://mongoosejs.com/docs/api/query.html#Query.prototype.findByIdAndUpdate()}{deprecated}} and is replaced by the more descriptive \verb|options.returnDocument: 'after'|. This would improve readability and make it easier to extend the codebase to newer features.
 
 
 \end{document}
