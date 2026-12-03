@@ -16,6 +16,7 @@
 
 \graphicspath{{assets/}}
 
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
 \titlespacing*{\section}{0pt}{1pt}{1pt}
 \titlespacing*{\subsection}{0pt}{1pt}{1pt}
 \titlespacing*{\subsubsection}{0pt}{1pt}{1pt}
@@ -38,7 +39,7 @@
         View the GearVault application at \\ \url{https://github.com/Pirategirl9000/GearVault}
     \end{center}
     \newpage
-    \tableofcontents
+    {\hypersetup{linkcolor=blue}\tableofcontents}
     \listoffigures
     \doublespacing{}
 
@@ -375,7 +376,7 @@ newReservation = created[0];
     The first improvement I would want to make to GearVault is switching to a strictly typed langauge like Typescript. Due to the loose typing of Javascript documentation becomes a lot harder to write and maintain. My \verb|typedefs.js| file is used just to store a bunch of unique types used for documenting the code and trying to add any new features would be really difficult as much of the documentation relies on this file. While it looks very pretty to have these typedefs it results in very tight coupling of every file to the typedefs. Typescript would help with that since it's built with typing in mind. With Typescript these typdefs could become interfaces for types and I could override and extend types reducing the difficulty of refactoring which is not something fully supported by JSDoc typedefs. Typescript would also reduce TypeErrors since they would be type checked before the program runs. This would speed up development times as type checking wouldn't need to be as explicit as it is in loosely typed languages.
     
     \subsubsection{Improvement 2}
-    The second improvement I would probably make to GearVault is cleaning up the database interactions. While Mongoose makes it easier to communicate with the database it does also have some very messy code that creates a lot of noise. I might pull back the database interactions into a bunch of helper functions that clean things up a bit and make the routes easier to read. As it stands, reading the code for the routes becomes difficult due to the fact that the functions for Mongoose models take in several objects which leads to long messy function calls with deep nesting. I would also move away from using \verb|options.new: true| for the different queries as this is {\color{blue}\href{https://mongoosejs.com/docs/api/query.html#Query.prototype.findByIdAndUpdate()}{deprecated}} and is replaced by the more descriptive \verb|options.returnDocument: 'after'|. This would improve readability and make it easier to extend the codebase to newer features.
+    The second improvement I would probably make to GearVault is cleaning up the database interactions. While Mongoose makes it easier to communicate with the database it does also have some very messy code that creates a lot of noise. I might pull back the database interactions into a bunch of helper functions that clean things up a bit and make the routes easier to read. As it stands, reading the code for the routes becomes difficult due to the fact that the functions for Mongoose models take in several objects which leads to long messy function calls with deep nesting. I would also move away from using \verb|options.new: true| for the different queries as this is \href{https://mongoosejs.com/docs/api/query.html#Query.prototype.findByIdAndUpdate()}{deprecated} and is replaced by the more descriptive \verb|options.returnDocument: 'after'|. This would improve readability and make it easier to extend the codebase to newer features.
 
 
 \end{document}
